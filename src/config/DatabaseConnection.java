@@ -2,26 +2,20 @@ package config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
-import javax.swing.JOptionPane;
 
 public class DatabaseConnection {
     private static Connection conn;
-    
+
     public static Connection getConnection() {
-        if (conn == null) {
-            try {
-                // Sesuaikan user/pass jika Laragon Anda berbeda
-                String url = "jdbc:mysql://localhost:3306/db_mixue";
+        try {
+            if (conn == null || conn.isClosed()) {
+                String url = "jdbc:mysql://localhost:3306/mixue_db";
                 String user = "root";
-                String password = ""; 
-                
-                DriverManager.registerDriver(new com.mysql.cj.jdbc.Driver());
-                conn = DriverManager.getConnection(url, user, password);
-                System.out.println("Koneksi Berhasil!"); // Untuk cek di console
-            } catch (SQLException e) {
-                System.out.println("Koneksi Gagal: " + e.getMessage());
+                String pass = "";
+                conn = DriverManager.getConnection(url, user, pass);
             }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
         return conn;
     }
